@@ -18,4 +18,5 @@
 - [ ] Delete the legacy `stats/global` docs (dev and prod) and their read-only rule in `firestore.rules`. Nothing in the app uses them now; they're kept only for browsers still running the old page.
 - [ ] Check that the seed/wipe scripts (`npm run seed-db`, `npm run wipe-db`) still run against dev.
 - [ ] Dependency upgrades held for later: Tailwind 4, TypeScript 7, lucide-react 1.x, firebase 12/13.
-  - Known `npm audit` exception: `@grpc/grpc-js` (high) comes from `@firebase/firestore` and `firebase-admin`, which pin an affected version. It's server-side only. Check again with each Firebase update.
+  - `@grpc/grpc-js` is forced to a patched version through `overrides` in `package.json`, because `firebase` pins an affected one. Check whether it's still needed with each Firebase update.
+  - Known `npm audit` exception: `parse5` (high, dev only) comes from `jest-environment-jsdom`; the fix is a breaking upgrade to 30.x. Runtime dependencies are clean.
