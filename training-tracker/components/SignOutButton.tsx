@@ -2,24 +2,25 @@
 
 import { useAuth } from './providers'
 import { Button } from './ui/button'
-import { useRouter } from 'next/navigation'
 
 export function SignOutButton() {
   const { signOut } = useAuth()
-  const router = useRouter()
 
   const handleSignOut = async () => {
     try {
       await signOut()
-      router.replace('/')
+      // Full page load, not router.replace: signed-in pages redirect to /login
+      // when the user goes away, and that redirect would win.
+      window.location.replace('/')
     } catch (error) {
       console.error('Error signing out:', error)
     }
   }
 
   return (
-    <Button 
-      variant="outline" 
+    <Button
+      type="button" // it sits inside the profile form; the default would submit it
+      variant="outline"
       onClick={handleSignOut}
     >
       Sign Out

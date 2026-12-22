@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 import { useAuth, db } from '@/components/providers'
 import { Button } from '@/components/ui/button'
@@ -40,9 +41,14 @@ function toProfileData(data: Record<string, unknown>): ProfileData {
 
 export default function Profile() {
   const { user, loading } = useAuth()
+  const router = useRouter()
   const [profileData, setProfileData] = useState<ProfileData>(EMPTY_PROFILE)
   const [message, setMessage] = useState<FormMessageValue>(null)
   const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    if (!loading && !user) router.push('/login')
+  }, [user, loading, router])
 
   useEffect(() => {
     if (!user) return
@@ -85,6 +91,7 @@ export default function Profile() {
   }
 
   if (loading) return <div>Loading...</div>
+  if (!user) return null // redirecting to /login
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
