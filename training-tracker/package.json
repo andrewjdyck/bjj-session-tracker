@@ -49,9 +49,9 @@
   "overrides": {
     "@grpc/grpc-js": "^1.14.3",
     "jsdom": "^31.3.0",
-    "glob": "^14.0.9",
+    "glob": "^15.0.20",
     "test-exclude": {
-      "minimatch": "^11.0.21"
+      "minimatch": "^11.0.31"
     },
     "@types/jsdom": "^28.0.2"
   }
